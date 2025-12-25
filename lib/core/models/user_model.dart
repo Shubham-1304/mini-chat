@@ -1,9 +1,9 @@
 class UserModel {
-  final int id;
+  final int? id;
   final String name;
   final String color;
 
-  UserModel({required this.id, required this.name, required this.color});
+  UserModel({this.id, required this.name, required this.color});
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(

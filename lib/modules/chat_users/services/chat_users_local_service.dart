@@ -10,4 +10,15 @@ class ChatUsersLocalService {
     final users = await _localDatabaseManager.getAllUsers();
     return users.map((user) => UserModel.fromJson(user)).toList();
   }
+
+  Future<void> addUser({required String name, required String color}) async{
+    try{
+    final details = {"name": name, "color": color};
+    await _localDatabaseManager.insertUser(details);
+    }catch(e){
+      print("Error while adding user: $e");
+      throw Exception("User Not Added");
+    }
+
+  }
 }

@@ -2,34 +2,32 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
 class LocalDatabaseManager {
-  static final LocalDatabaseManager instance = LocalDatabaseManager._init();
-  static Database? _database;
+  LocalDatabaseManager(this._database);
 
-  LocalDatabaseManager._init();
+  final Database _database;
 
-  Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDB('app_database.db');
-    return _database!;
-  }
+  Database get database => _database;
 
-  Future<Database> _initDB(String filePath) async {
+  static Future<LocalDatabaseManager> create() async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, filePath);
+    final path = join(dbPath, 'app_database.db');
 
-    return await openDatabase(
+    final database = await openDatabase(
       path,
       version: 1,
       onCreate: _createDB,
       onConfigure: _onConfigure,
     );
+
+    return LocalDatabaseManager(database);
   }
 
-  Future<void> _onConfigure(Database db) async {
+  static Future<void> _onConfigure(Database db) async {
     await db.execute('PRAGMA foreign_keys = ON');
   }
 
-  Future<void> _createDB(Database db, int version) async {
+  static Future<void> _createDB(Database db, int version) async {
+    await db.execute('PRAGMA foreign_keys = ON');
     await db.execute('''
       CREATE TABLE Users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -50,23 +48,19 @@ class LocalDatabaseManager {
   }
 
   Future<int> insertUser(Map<String, dynamic> user) async {
-    final db = await database;
-    return await db.insert('Users', user);
+    return await database.insert('Users', user);
   }
 
   Future<int> insertChat(Map<String, dynamic> chat) async {
-    final db = await database;
-    return await db.insert('Chats', chat);
+    return await database.insert('Chats', chat);
   }
 
   Future<List<Map<String, dynamic>>> getAllUsers() async {
-    final db = await database;
-    return await db.query('Users');
+    return await database.query('Users');
   }
 
   Future<Map<String, dynamic>?> getUserById(int id) async {
-    final db = await database;
-    final results = await db.query(
+    final results = await database.query(
       'Users',
       where: 'id = ?',
       whereArgs: [id],
@@ -78,13 +72,11 @@ class LocalDatabaseManager {
   }
 
   Future<List<Map<String, dynamic>>> getAllChats() async {
-    final db = await database;
-    return await db.query('Chats');
+    return await database.query('Chats');
   }
 
   Future<List<Map<String, dynamic>>> getChatsByReceiverId(int receiverId) async {
-    final db = await database;
-    return await db.query(
+    return await database.query(
       'Chats',
       where: 'receiver_id = ?',
       whereArgs: [receiverId],
@@ -92,8 +84,7 @@ class LocalDatabaseManager {
   }
 
   Future<Map<String, dynamic>?> getChatById(int id) async {
-    final db = await database;
-    final results = await db.query(
+    final results = await database.query(
       'Chats',
       where: 'id = ?',
       whereArgs: [id],
@@ -105,8 +96,7 @@ class LocalDatabaseManager {
   }
 
   Future<int> updateUser(int id, Map<String, dynamic> user) async {
-    final db = await database;
-    return await db.update(
+    return await database.update(
       'Users',
       user,
       where: 'id = ?',
@@ -115,8 +105,7 @@ class LocalDatabaseManager {
   }
 
   Future<int> updateChat(int id, Map<String, dynamic> chat) async {
-    final db = await database;
-    return await db.update(
+    return await database.update(
       'Chats',
       chat,
       where: 'id = ?',
@@ -125,8 +114,7 @@ class LocalDatabaseManager {
   }
 
   Future<int> deleteUser(int id) async {
-    final db = await database;
-    return await db.delete(
+    return await database.delete(
       'Users',
       where: 'id = ?',
       whereArgs: [id],
@@ -134,8 +122,7 @@ class LocalDatabaseManager {
   }
 
   Future<int> deleteChat(int id) async {
-    final db = await database;
-    return await db.delete(
+    return await database.delete(
       'Chats',
       where: 'id = ?',
       whereArgs: [id],
@@ -143,8 +130,7 @@ class LocalDatabaseManager {
   }
 
   Future<int> deleteAllChatsForUser(int receiverId) async {
-    final db = await database;
-    return await db.delete(
+    return await database.delete(
       'Chats',
       where: 'receiver_id = ?',
       whereArgs: [receiverId],
@@ -152,8 +138,7 @@ class LocalDatabaseManager {
   }
 
   Future<List<Map<String, dynamic>>> getChatsWithUserDetails() async {
-    final db = await database;
-    return await db.rawQuery('''
+    return await database.rawQuery('''
       SELECT Chats.*, Users.name, Users.color 
       FROM Chats 
       INNER JOIN Users ON Chats.receiver_id = Users.id
@@ -161,8 +146,7 @@ class LocalDatabaseManager {
   }
 
   Future<void> close() async {
-    final db = await database;
-    await db.close();
+    await database.close();
   }
 }
 
