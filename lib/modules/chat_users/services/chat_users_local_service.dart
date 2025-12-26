@@ -8,6 +8,7 @@ class ChatUsersLocalService {
 
   Future<List<UserModel>> getChatUsers() async {
     final users = await _localDatabaseManager.getAllUsers();
+    print("users: $users");
     return users.map((user) => UserModel.fromJson(user)).toList();
   }
 

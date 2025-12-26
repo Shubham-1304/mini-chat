@@ -3,6 +3,7 @@ import '../services/database/local_database_manager.dart';
 import '../../modules/chat_users/services/chat_users_local_service.dart';
 import '../../modules/chat_users/repositories/chat_users_repository.dart';
 import '../../modules/chat_users/providers/chat_users_provider.dart';
+import '../../modules/common/providers/bottom_navigation_provider.dart';
 
 final sl = GetIt.instance;
 
@@ -10,6 +11,8 @@ Future<void> init() async {
   sl.registerLazySingletonAsync<LocalDatabaseManager>(
     () => LocalDatabaseManager.create(),
   );
+
+  await sl.isReady<LocalDatabaseManager>();
 
   sl.registerLazySingleton<ChatUsersLocalService>(
     () => ChatUsersLocalService(sl<LocalDatabaseManager>()),
@@ -23,5 +26,7 @@ Future<void> init() async {
     () => ChatUsersProvider(sl()),
   );
 
-  await sl.allReady();
+  sl.registerFactory<BottomNavigationProvider>(
+    () => BottomNavigationProvider(),
+  );
 }

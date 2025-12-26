@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mysivi_task/core/services/injection_container.dart';
 import 'package:mysivi_task/modules/chat_users/providers/chat_users_provider.dart';
+import 'package:mysivi_task/modules/common/providers/bottom_navigation_provider.dart';
+import 'package:mysivi_task/modules/common/ui/screens/bottom_navigation_screen.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async{
@@ -12,18 +15,20 @@ Future<void> main() async{
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => sl<ChatUsersProvider>(),)
+        ChangeNotifierProvider(create: (context) => sl<ChatUsersProvider>()),
+        ChangeNotifierProvider(create: (context) => sl<BottomNavigationProvider>()),
       ],
-      child: MaterialApp(
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      child: ScreenUtilInit(
+        useInheritedMediaQuery: true,
+        child: MaterialApp(
+          title: 'MySivi Task',
+          debugShowCheckedModeBanner: false,
+          home: const BottomNavigationScreen(),
         ),
-        home: Scaffold(),
       ),
     );
   }

@@ -42,12 +42,12 @@ class ChatUsersProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> addUser({required String name}) async {
+  Future<void> addUser() async {
     _addUserMessage = null;
     notifyListeners();
 
     try {
-      await _chatUsersRepository.addUser(name: name,);
+      await _chatUsersRepository.addUser(name: "New User ${_users.length + 1}",);
       await fetchChatUsers();
       _addUserMessage = 'User added';
     } catch (e) {
