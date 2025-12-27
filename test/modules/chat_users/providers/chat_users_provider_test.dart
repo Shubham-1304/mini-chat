@@ -100,7 +100,7 @@ void main() {
           .thenAnswer((_) async => updatedUsers);
 
       await chatUsersProvider.addUser(
-        name: 'Jane Smith',
+        // name: 'Jane Smith',
       );
 
       expect(chatUsersProvider.addUserMessage, 'User added');
@@ -121,7 +121,7 @@ void main() {
           )).thenThrow(Exception('Repository error'));
 
       await chatUsersProvider.addUser(
-        name: 'John Doe',
+        // name: 'John Doe',
       );
 
       expect(chatUsersProvider.addUserMessage, contains('Repository error'));
@@ -142,7 +142,7 @@ void main() {
           .thenAnswer((_) async => []);
 
       final future = chatUsersProvider.addUser(
-        name: 'John Doe',
+        // name: 'John Doe',
       );
 
       expect(chatUsersProvider.addUserMessage, isNull);
@@ -163,7 +163,7 @@ void main() {
               ]);
 
       await chatUsersProvider.addUser(
-        name: 'John Doe',
+        // name: 'John Doe',
       );
 
       verify(() => mockChatUsersRepository.getChatUsers()).called(1);

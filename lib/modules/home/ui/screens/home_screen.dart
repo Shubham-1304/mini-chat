@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mysivi_task/modules/chat_history/provider/chat_history_provider.dart';
 import 'package:mysivi_task/modules/chat_history/ui/screens/chat_history_screen.dart';
 import 'package:mysivi_task/modules/chat_users/providers/chat_users_provider.dart';
 import 'package:mysivi_task/modules/chat_users/ui/screens/chat_users_screen.dart';
@@ -26,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<ChatUsersProvider>().fetchChatUsers();
+      context.read<ChatHistoryProvider>().fetchChatHistory();
       _setupScrollListener();
     });
   }

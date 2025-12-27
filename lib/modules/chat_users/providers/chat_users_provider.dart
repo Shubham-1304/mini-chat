@@ -50,12 +50,19 @@ class ChatUsersProvider extends ChangeNotifier {
       await _chatUsersRepository.addUser(name: "New User ${_users.length + 1}",);
       await fetchChatUsers();
       _addUserMessage = 'User added';
+      _addUserStatus = ProviderStatusEnum.success;
     } catch (e) {
       _addUserMessage = e.toString();
-    } finally {
       _addUserStatus = ProviderStatusEnum.error;
+    } finally {
       notifyListeners();
     }
+  }
+
+  void clearMessages() {
+    _addUserMessage = null;
+    _fetchUserMessage = null;
+    notifyListeners();
   }
 }
 

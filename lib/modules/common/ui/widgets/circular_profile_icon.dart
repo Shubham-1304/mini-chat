@@ -27,7 +27,7 @@ class CircularProfileIcon extends StatelessWidget {
           initials ?? '',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 12.sp,
+            fontSize: ((radius ?? 48.w)/48.w) *14.sp,
             fontWeight: FontWeight.w600,
           ),
         ),
